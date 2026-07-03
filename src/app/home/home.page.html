@@ -1,20 +1,23 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>TaskApp</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <div class="home-container">
+    <h1>Bem-vindo ao TaskApp</h1>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <p>
+      Organize suas tarefas pessoais de forma simples usando Ionic, Angular e TypeScript.
+    </p>
+
+    <ion-button expand="block" routerLink="/tarefas">
+      Ver tarefas
+    </ion-button>
+
+    <ion-button expand="block" color="success" routerLink="/tarefas">
+      Adicionar tarefa
+    </ion-button>
   </div>
 </ion-content>

@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Minhas Tarefas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input
+      label="Nova tarefa"
+      labelPlacement="floating"
+      placeholder="Digite uma tarefa"
+      [(ngModel)]="novoTitulo">
+    </ion-input>
+  </ion-item>
+
+  <ion-button expand="block" color="success" (click)="adicionarTarefa()">
+    Adicionar tarefa
+  </ion-button>
+
+  <p *ngIf="tarefas.length === 0" class="mensagem-vazia">
+    Nenhuma tarefa cadastrada
+  </p>
+
+  <ion-list *ngIf="tarefas.length > 0">
+    <ion-item
+      *ngFor="let tarefa of tarefas"
+      appDestaque
+      button
+      (click)="alterarStatus(tarefa)">
+
+      <ion-label>
+        <h2>{{ tarefa.titulo }}</h2>
+
+        <p *ngIf="tarefa.concluida">
+          Status: Concluída
+        </p>
+
+        <p *ngIf="!tarefa.concluida">
+          Status: Pendente
+        </p>
+      </ion-label>
+
+      <ion-badge color="success" *ngIf="tarefa.concluida">
+        OK
+      </ion-badge>
+
+      <ion-badge color="warning" *ngIf="!tarefa.concluida">
+        Pendente
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+</ion-content>
